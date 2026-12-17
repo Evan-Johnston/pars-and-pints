@@ -1,0 +1,11 @@
+# Server-only secrets and generated files — never commit
+site/admin/includes/
+site/cache/
+.env
+*.env
+.DS_Store
+.claude/launch.json
+
+# Files owners upload through the admin panel live only on the server
+site/uploads/*
+!site/uploads/.htaccess

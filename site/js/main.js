@@ -293,7 +293,7 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
     msg.className = 'newsletter-msg';
 
     try {
-      const res = await fetch('api/subscribe.php', {
+      const res = await fetch('/api/subscribe.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -329,13 +329,20 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
   const modal    = document.getElementById('textUsModal');
   const closeBtn = document.getElementById('textUsClose');
   const form     = document.getElementById('textus-form');
-  if (!openBtn || !modal || !form) return;
+  if (!form) return;
+
+  // Preselect the topic from ?subject= (e.g. /visit?subject=League+Inquiry#contact)
+  const wantedSubject = new URLSearchParams(window.location.search).get('subject');
+  if (wantedSubject && form.subject) {
+    const opt = Array.from(form.subject.options).find(o => o.value === wantedSubject);
+    if (opt) form.subject.value = opt.value;
+  }
 
   const businessPhone = '+16627336363';
   const displayPhone = '(662) 733-6363';
 
-  function openModal() { modal.hidden = false; }
-  function closeModal() { modal.hidden = true; }
+  function openModal() { if (modal) modal.hidden = false; }
+  function closeModal() { if (modal) modal.hidden = true; }
 
   function isSmsCapableDevice() {
     return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
@@ -380,10 +387,12 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
     copyBtn.hidden = isMobile;
   }
 
-  openBtn.addEventListener('click', openModal);
-  closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  if (openBtn && modal) {
+    openBtn.addEventListener('click', openModal);
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  }
 
   form.querySelector('.textus-copy-phone')?.addEventListener('click', async () => {
     const msg = form.querySelector('.textus-msg');
@@ -427,7 +436,7 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
     const isMobile = isSmsCapableDevice();
 
     try {
-      const res = await fetch('api/contact.php', {
+      const res = await fetch('/api/contact.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -477,7 +486,7 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
       .replace(/"/g, '&quot;');
   }
 
-  fetch('api/faqs.php')
+  fetch('/api/faqs.php')
     .then(res => {
       if (!res.ok) throw new Error('FAQ request failed');
       return res.json();

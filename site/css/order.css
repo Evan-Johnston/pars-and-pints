@@ -1199,3 +1199,7 @@ body.modal-open { overflow: hidden; }
   .checkout-layout { gap: 1rem; }
   .order-step--checkout .container { padding-top: 1.25rem; }
 }
+
+/* Discount code feedback */
+.discount-code-note.is-ok    { color: #7fd69a; font-weight: 600; }
+.discount-code-note.is-error { color: #f08a7e; font-weight: 600; }

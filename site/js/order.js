@@ -505,6 +505,17 @@ function applyEstimateTotals(estimate) {
   payTotal.textContent = fmtCents(estimate.total || cartTotal());
 }
 
+// Inline feedback under the discount code box
+const discountNote = document.querySelector('.discount-code-note');
+const DISCOUNT_NOTE_DEFAULT = 'Enter a promo code and we\u2019ll apply it to your total.';
+if (discountNote) discountNote.textContent = DISCOUNT_NOTE_DEFAULT;
+function setDiscountStatus(state, text) {
+  if (!discountNote) return;
+  discountNote.classList.toggle('is-ok', state === 'ok');
+  discountNote.classList.toggle('is-error', state === 'error');
+  discountNote.textContent = text || DISCOUNT_NOTE_DEFAULT;
+}
+
 async function refreshOrderEstimate({ showErrors = false } = {}) {
   if (!cart.length || splitPaymentState) return true;
   const seq = ++estimateSeq;
@@ -517,8 +528,18 @@ async function refreshOrderEstimate({ showErrors = false } = {}) {
     });
     const result = await r.json();
     if (seq !== estimateSeq) return true;
-    if (!result.success) throw new Error(result.error || 'Could not calculate tax');
+    if (!result.success) {
+      const msg = result.error || 'Could not calculate tax';
+      if (/discount/i.test(msg)) setDiscountStatus('error', 'That code isn\u2019t valid. Check the spelling or ask our staff.');
+      throw new Error(msg);
+    }
     applyEstimateTotals(result);
+    if (discountCode && discountCode.value.trim()) {
+      if (result.discount > 0) setDiscountStatus('ok', 'Code applied: -' + fmtCents(result.discount));
+      else setDiscountStatus('error', 'This code doesn\u2019t apply to the items in your cart.');
+    } else {
+      setDiscountStatus('', '');
+    }
     if (showErrors) checkoutError.hidden = true;
     return true;
   } catch (err) {
