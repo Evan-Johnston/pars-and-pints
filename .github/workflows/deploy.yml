@@ -1,0 +1,49 @@
+# Deploys the website to cPanel whenever main changes (e.g. a pull request is merged).
+#
+# One-time setup (see README / PR description):
+#   1. In cPanel → FTP Accounts, create an FTP account whose directory is the site's
+#      folder, parsandpints.com (so it can't touch anything outside the website).
+#   2. In GitHub → Settings → Secrets and variables → Actions, add:
+#        FTP_SERVER    e.g. ftp.parsandpints.com
+#        FTP_USERNAME  the full FTP username, e.g. deploy@parsandpints.com
+#        FTP_PASSWORD  that account's password
+#
+# Only files in site/ are uploaded. Files that exist only on the server
+# (admin/includes/config.php, uploads, cache, other admin pages) are never touched:
+# the action only deletes files it uploaded itself in an earlier run.
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you re-run a deploy by hand from the Actions tab
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Upload site/ to cPanel over FTPS
+        # SamKirkland/FTP-Deploy-Action v4.4.0, pinned to its commit
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./site/
+          server-dir: ./ # the FTP account already opens in the parsandpints.com folder
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.DS_Store
+            deployment-check.txt
