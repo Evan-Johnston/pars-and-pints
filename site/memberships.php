@@ -5,7 +5,18 @@ $membership = pp_membership_current();
 $page_key         = 'memberships';
 $page_path        = '/memberships';
 $page_title       = 'Golf Simulator Memberships | 24/7 Access | Pars & Pints Southaven, MS';
-$page_description = 'Pars & Pints memberships give you 24/7 access to our TrackMan golf simulator bays in Southaven, MS. See current membership options and sign up.';
+$page_description = 'Golf simulator memberships in Southaven, MS with 24/7 access to our TrackMan bays. See current Pars & Pints membership options, perks and pricing.';
+$page_crumb       = 'Memberships';
+$page_faqs = [
+    ['q' => 'What does a Pars & Pints membership include?',
+     'a' => 'Members get 24/7 access to our TrackMan golf simulator bays in Southaven, so you can play early in the morning, late at night or any time in between. The current plans and perks are shown above.'],
+    ['q' => 'Is a membership worth it?',
+     'a' => 'If you play more than a couple of times a month, or want to practice on your own schedule, a membership is usually the best value. If you play now and then, you can always <a href="/indoor-golf#pricing">book a bay by the hour</a> instead.'],
+    ['q' => 'Can I play without a membership?',
+     'a' => 'Yes. Anyone can book a bay or walk in during public hours. Membership adds 24/7 access.'],
+    ['q' => 'How do I sign up?',
+     'a' => 'Use the Sign Up Online button on this page, or ask our staff next time you visit. Questions? Call <a href="tel:6627336363">(662) 733-6363</a>.'],
+];
 include __DIR__ . '/includes/head.php';
 ?>
 
@@ -68,5 +79,7 @@ include __DIR__ . '/includes/head.php';
       </div>
     </div>
   </section>
+
+<?php pp_faq_section($page_faqs, 'Good to Know', 'Membership <em>FAQs</em>'); ?>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -2,5 +2,10 @@ User-agent: *
 Disallow: /admin/
 Disallow: /api/
 Disallow: /cache/
+# Read-only data the menu, FAQ and tournament pages load, so Google sees the full page
+Allow: /api/menu.php
+Allow: /api/catalog.php
+Allow: /api/faqs.php
+Allow: /api/tournaments.php
 
 Sitemap: https://www.parsandpints.com/sitemap.xml

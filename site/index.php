@@ -1,8 +1,20 @@
 <?php
 $page_key         = 'home';
 $page_path        = '/';
-$page_title       = 'Pars & Pints | Indoor Golf & TrackMan Simulators in Southaven, MS | 24/7 for Members';
-$page_description = 'Indoor golf in Southaven, MS with 24/7 access for members. Book one of 3 TrackMan golf simulator bays at Silo Square. Leagues, tournaments, parties and a full bar.';
+$page_title       = 'Golf Simulator & Indoor Golf in Southaven, MS | Pars & Pints';
+$page_description = 'Southaven\'s TrackMan golf simulator bar at Silo Square. Bays from $25/hour, walk-ins welcome, 24/7 access for members, virtual mini golf, parties and a full bar.';
+$page_faqs = [
+    ['q' => 'How much does a golf simulator bay cost at Pars & Pints?',
+     'a' => 'Bays start at $25 per hour off-peak and $35 per hour at peak times (1 PM to 10:30 PM). That price is for the whole bay, not per person, so it gets cheaper when you split it with friends. <a href="/indoor-golf#pricing">See pricing details</a>.'],
+    ['q' => 'Do I need a membership to play?',
+     'a' => 'No. Anyone can book a bay online or walk in during public hours. A <a href="/memberships">membership</a> adds 24/7 access and more time on TrackMan if you play often.'],
+    ['q' => 'Can non-golfers and kids play?',
+     'a' => 'Yes. Pars &amp; Pints is family friendly and the simulators have easy game modes, including <a href="/mini-golf">virtual mini golf</a>, closest-to-the-pin and long-drive contests, so beginners and kids have fun too.'],
+    ['q' => 'Where is Pars & Pints?',
+     'a' => 'At 2842 May Boulevard, Suite 105, in Silo Square, Southaven, MS 38672, just across the state line from <a href="/golf-simulator-memphis">Memphis</a> and close to Olive Branch, Horn Lake and Hernando. <a href="/visit">Get directions</a>.'],
+    ['q' => 'Can I host a party at Pars & Pints?',
+     'a' => 'Yes. We host <a href="/birthday-parties">birthday parties</a>, <a href="/corporate-events">corporate events and team building</a>, bachelor and bachelorette parties and private tournaments. Reserve one bay or all three.'],
+];
 include __DIR__ . '/includes/head.php';
 ?>
 
@@ -11,17 +23,17 @@ include __DIR__ . '/includes/head.php';
     <div class="parallax-bg" data-parallax-speed="0.4"></div>
     <div class="hero-overlay"></div>
     <div class="hero-inner">
-      <img src="/assets/logos/Pars%20Logo.svg" alt="Pars &amp; Pints logo" class="hero-logo" />
+      <img src="/assets/logos/pars-logo.svg" alt="Pars &amp; Pints logo" class="hero-logo" />
       <p class="hero-eyebrow">Silo Square &middot; Southaven, MS</p>
-      <h1 class="hero-headline">Indoor Golf<br /><em>in Southaven</em></h1>
+      <h1 class="hero-headline">Golf Simulators &amp; Indoor Golf<br /><em>in Southaven</em></h1>
       <p class="hero-sub">
+        <span>Bays from $<?= $PRICE_FROM ?>/hr</span>
+        <span class="hero-sub-dot">&middot;</span>
+        <span>3 TrackMan Simulators</span>
+        <span class="hero-sub-dot">&middot;</span>
         <span>24/7 Member Access</span>
         <span class="hero-sub-dot">&middot;</span>
-        <span>3 TrackMan Simulator Bays</span>
-        <span class="hero-sub-dot">&middot;</span>
-        <span>Leagues &amp; Tournaments</span>
-        <span class="hero-sub-dot">&middot;</span>
-        <span>Full Bar</span>
+        <span>Full Bar &amp; Food</span>
       </p>
       <div class="hero-ctas">
         <a href="<?= $BOOK_URL ?>" target="_blank" rel="noopener" class="btn btn-primary">Book a Bay &raquo;</a>
@@ -46,7 +58,7 @@ include __DIR__ . '/includes/head.php';
           <div class="feature-tile-content">
             <div class="feature-tile-label">Play</div>
             <h2 class="feature-tile-title">Indoor Golf</h2>
-            <p>3 private TrackMan simulator bays, with 24/7 access for members. Play world-famous courses or dial in your swing in any weather.</p>
+            <p>3 private TrackMan golf simulator bays from $<?= $PRICE_FROM ?>/hour, with 24/7 access for members. Play world-famous courses or dial in your swing in any weather.</p>
             <span class="feature-tile-link">See the Bays &raquo;</span>
           </div>
         </a>
@@ -56,7 +68,7 @@ include __DIR__ . '/includes/head.php';
           <div class="feature-tile-content">
             <div class="feature-tile-label">Compete</div>
             <h2 class="feature-tile-title">Leagues &amp; Tournaments</h2>
-            <p>Weekly simulator leagues and regular tournaments for every skill level. Find your crew and climb the leaderboard.</p>
+            <p>Simulator golf leagues and tournaments for every skill level. Find your crew and climb the leaderboard.</p>
             <span class="feature-tile-link">Join a League &raquo;</span>
           </div>
         </a>
@@ -79,8 +91,24 @@ include __DIR__ . '/includes/head.php';
   <section id="about" class="section section-about">
     <div class="container container-narrow">
       <h2 class="section-title center">Golf Season <em>Never Ends Here.</em></h2>
-      <p class="about-lead">Pars &amp; Pints is DeSoto County's home for indoor golf. Rain or shine, our TrackMan simulators give you tour-level ball data and hundreds of world-class courses. Practice your game, play a full 18 with friends, or join a league. When you're done, the bar is right there. Members can play 24/7.</p>
+      <p class="about-lead">Pars &amp; Pints is Southaven's golf simulator bar and DeSoto County's home for indoor golf. Rain or shine, our TrackMan simulators give you tour-level ball data and hundreds of world-class courses. Practice your game, play a full 18 with friends, or join a league. When you're done, the bar and kitchen are right there. Members can play 24/7.</p>
       <p class="center-cta"><a href="/about" class="info-link">Our story &raquo;</a></p>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why" class="section section-alt">
+    <div class="container">
+      <div class="section-label center">Why Pars &amp; Pints</div>
+      <h2 class="section-title center">The Best Golf Simulator <em>in Southaven</em></h2>
+      <div class="card-grid card-grid-3">
+        <div class="info-card"><h3>From $<?= $PRICE_FROM ?> an Hour</h3><p>Pricing is per bay, not per player. Split a bay four ways and an hour of TrackMan golf works out to about $<?= round($PRICE_FROM/4) ?>&ndash;$<?= round($PRICE_PEAK/4) ?> each. <a href="/indoor-golf#pricing" class="info-link">See pricing</a>.</p></div>
+        <div class="info-card"><h3>No Membership Needed</h3><p>Book online or walk in during public hours. Members add 24/7 access when they want to play any time, day or night.</p></div>
+        <div class="info-card"><h3>TrackMan in Every Bay</h3><p>The launch monitor tour pros trust, with ball speed, spin, carry and club data on every swing, plus hundreds of real courses.</p></div>
+        <div class="info-card"><h3>A Real Bar &amp; Food</h3><p>Craft cocktails, cold beer and a full food menu, steps from your bay. Pars &amp; Pints is an Irish-inspired pub first.</p></div>
+        <div class="info-card"><h3>Fun for Non-Golfers</h3><p>Virtual mini golf, closest-to-the-pin and long-drive games make it easy for kids, dates and first-timers. <a href="/mini-golf" class="info-link">Golf games</a>.</p></div>
+        <div class="info-card"><h3>Live Sports on Every Screen</h3><p>PGA Tour, NFL, college football, UFC and Premier League on our TVs. <a href="/sports-bar" class="info-link">Watch the game here</a>.</p></div>
+      </div>
     </div>
   </section>
 
@@ -149,6 +177,22 @@ include __DIR__ . '/includes/head.php';
     </div>
   </section>
 
+  <!-- MORE WAYS TO PLAY -->
+  <section id="more" class="section section-alt">
+    <div class="container">
+      <div class="section-label center">Plan Your Visit</div>
+      <h2 class="section-title center">Things to Do <em>at Pars &amp; Pints</em></h2>
+      <div class="card-grid card-grid-3">
+        <a href="/birthday-parties" class="info-card"><h3>Birthday Parties</h3><p>Kids and adult birthday parties with golf, games, food and drinks.</p><span class="feature-tile-link">Birthday Parties &raquo;</span></a>
+        <a href="/corporate-events" class="info-card"><h3>Corporate Events</h3><p>Team building, client outings and holiday parties for small teams or the whole office.</p><span class="feature-tile-link">Corporate Events &raquo;</span></a>
+        <a href="/mini-golf" class="info-card"><h3>Virtual Mini Golf</h3><p>Indoor putt-putt and golf games on TrackMan for all ages.</p><span class="feature-tile-link">Golf Games &raquo;</span></a>
+        <a href="/sports-bar" class="info-card"><h3>Sports Bar</h3><p>Watch the game in Silo Square with wings, beer and a bay next to you.</p><span class="feature-tile-link">Watch Here &raquo;</span></a>
+        <a href="/things-to-do-in-southaven" class="info-card"><h3>Date Night &amp; More</h3><p>Rainy days, date nights and group outings: ideas for things to do in Southaven.</p><span class="feature-tile-link">Get Ideas &raquo;</span></a>
+        <a href="/golf-simulator-memphis" class="info-card"><h3>Coming from Memphis?</h3><p>We're just over the state line, an easy drive from Memphis, Germantown and Collierville.</p><span class="feature-tile-link">Memphis Guests &raquo;</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOD & DRINK (secondary) -->
   <section id="menu" class="section">
     <div class="container" style="text-align:center;">
@@ -159,21 +203,23 @@ include __DIR__ . '/includes/head.php';
     </div>
   </section>
 
+<?php pp_faq_section($page_faqs, 'Good to Know', 'Indoor Golf <em>Questions</em>'); ?>
+
   <!-- PRESS -->
   <section id="press" class="section section-press">
     <div class="container">
       <div class="section-label center">As Seen In</div>
       <div class="press-logo-bar">
-        <a href="https://www.desototimes.com/news/pars-and-pints-bringing-irish-pub-and-golf-simulator-to-silo-square/article_bc5d6ecf-f50d-4710-942b-600cefe54e06.html" target="_blank" class="press-logo-link">
+        <a href="https://www.desototimes.com/news/pars-and-pints-bringing-irish-pub-and-golf-simulator-to-silo-square/article_bc5d6ecf-f50d-4710-942b-600cefe54e06.html" target="_blank" rel="noopener" class="press-logo-link">
           <span class="press-logo-fallback">DeSoto Times</span>
         </a>
-        <a href="https://desotocountynews.com/desoto-county-news/pars-and-pints-opens-at-silo-square/" target="_blank" class="press-logo-link">
+        <a href="https://desotocountynews.com/desoto-county-news/pars-and-pints-opens-at-silo-square/" target="_blank" rel="noopener" class="press-logo-link">
           <span class="press-logo-fallback">DeSoto County News</span>
         </a>
-        <a href="https://whatnow.com/memphis/restaurants/pars-and-pints-swinging-into-silo-square/" target="_blank" class="press-logo-link">
+        <a href="https://whatnow.com/memphis/restaurants/pars-and-pints-swinging-into-silo-square/" target="_blank" rel="noopener" class="press-logo-link">
           <span class="press-logo-fallback">WhatNow Memphis</span>
         </a>
-        <a href="https://memphis.kidsoutandabout.com/content/pars-pints" target="_blank" class="press-logo-link">
+        <a href="https://memphis.kidsoutandabout.com/content/pars-pints" target="_blank" rel="noopener" class="press-logo-link">
           <span class="press-logo-fallback">Kids Out &amp; About Memphis</span>
         </a>
       </div>

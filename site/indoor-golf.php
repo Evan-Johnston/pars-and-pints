@@ -1,8 +1,24 @@
 <?php
 $page_key         = 'golf';
 $page_path        = '/indoor-golf';
-$page_title       = 'Indoor Golf Simulator in Southaven, MS | TrackMan Bays | Pars & Pints';
-$page_description = 'Play indoor golf on 3 private TrackMan golf simulators in Southaven, MS, with 24/7 access for members. Practice, play famous courses, and book a bay online.';
+$page_title       = 'Golf Simulator Southaven, MS | TrackMan Bays from $25/hr | Pars & Pints';
+$page_description = 'Rent a private TrackMan golf simulator bay in Southaven, MS from $25/hour per bay. Play famous courses, practice, or play golf games. Walk-ins welcome, 24/7 for members.';
+$page_crumb       = 'Indoor Golf';
+$BOOK_URL_ATTR = 'https://yourgolfbooking.com/venues/pars-and-pints/booking';
+$page_faqs = [
+    ['q' => 'How much does it cost to rent a golf simulator in Southaven?',
+     'a' => 'At Pars &amp; Pints a bay is $12.50 per half hour off-peak ($25/hour) and $17.50 per half hour at peak ($35/hour, 1 PM to 10:30 PM). The price is per bay, not per player, so bring friends and split it.'],
+    ['q' => 'How many people can play in one bay?',
+     'a' => 'A bay works well for a group of friends taking turns. If you\'re bringing a bigger group, book two or all three bays, or <a href="/visit?subject=Event+Booking#contact">ask us about an event</a>.'],
+    ['q' => 'Do I need my own clubs?',
+     'a' => 'You\'re welcome to bring your own clubs. If you don\'t have any, give us a call before your visit at <a href="tel:6627336363">(662) 733-6363</a> and we\'ll help you get set up.'],
+    ['q' => 'How long does 18 holes take on a golf simulator?',
+     'a' => 'It depends on your group size, pace and settings like auto-putting. Solo players move much faster than on a real course. Groups of three or four usually book 2 hours or more for a full 18, or play 9 holes in a shorter session.'],
+    ['q' => 'Can I walk in without a reservation?',
+     'a' => 'Yes, walk-ins are welcome whenever a bay is open during public hours. Evenings and weekends fill up, so <a href="' . $BOOK_URL_ATTR . '" target="_blank" rel="noopener">booking online</a> guarantees your time.'],
+    ['q' => 'Is Pars & Pints open 24/7?',
+     'a' => 'Golf is 24/7 for <a href="/memberships">members</a>. Public hours are Sunday to Thursday 12 PM to 10 PM, and Friday and Saturday 12 PM to midnight.'],
+];
 $page_schema = [[
     '@type'       => 'Service',
     'name'        => 'Indoor Golf Simulator Bays',
@@ -18,8 +34,8 @@ include __DIR__ . '/includes/head.php';
     <div class="page-hero-overlay"></div>
     <div class="container page-hero-inner">
       <div class="section-label gold-on-dark">Powered by TrackMan</div>
-      <h1>Indoor Golf in <em>Southaven</em></h1>
-      <p class="page-hero-sub">Three private TrackMan golf simulator bays at Silo Square. Play in any weather, all year long, and get 24/7 access as a member.</p>
+      <h1>Golf Simulators in <em>Southaven, MS</em></h1>
+      <p class="page-hero-sub">Three private TrackMan golf simulator bays at Silo Square, from $<?= $PRICE_FROM ?> an hour per bay. Play in any weather, all year long, and get 24/7 access as a member.</p>
       <div class="hero-ctas">
         <a href="<?= $BOOK_URL ?>" target="_blank" rel="noopener" class="btn btn-primary">Book a Bay &raquo;</a>
         <a href="/memberships" class="btn btn-ghost">Memberships &raquo;</a>
@@ -67,6 +83,28 @@ include __DIR__ . '/includes/head.php';
     </div>
   </section>
 
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-label center">Pricing</div>
+      <h2 class="section-title center">Golf Simulator <em>Prices</em></h2>
+      <p class="section-sub center">Prices are per bay, not per player. Bring your group and split it.</p>
+      <div class="card-grid card-grid-3">
+        <div class="info-card price-card"><h3>Off-Peak</h3><p class="price-big">$<?= $PRICE_FROM ?><span>/hour</span></p><p>$12.50 per half hour. Before 1 PM and after 10:30 PM.</p></div>
+        <div class="info-card price-card"><h3>Peak</h3><p class="price-big">$<?= $PRICE_PEAK ?><span>/hour</span></p><p>$17.50 per half hour. 1 PM to 10:30 PM.</p></div>
+        <div class="info-card price-card"><h3>Members</h3><p class="price-big">24/7</p><p>Play any hour of the day with a membership. <a href="/memberships" class="info-link">See options</a>.</p></div>
+      </div>
+      <p class="section-sub center" style="margin-top:1.5rem;font-size:0.9rem;">Current rates are always shown when you book. Prices can change for holidays and special events.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container container-narrow">
+      <div class="section-label center">What You Can Play</div>
+      <h2 class="section-title center">More Than a <em>Driving Range</em></h2>
+      <p class="about-lead">Our TrackMan golf simulators turn each bay into a full golf course, a practice range and a game room. Play a round on famous courses from around the world, hit balls on the range with full shot data, or switch to games like closest to the pin, long drive and <a href="/mini-golf" class="info-link">virtual mini golf</a>. It's a great way for serious golfers to keep their game sharp through the winter, and an easy, fun night out for people who have never played.</p>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <div class="section-label center">How It Works</div>
@@ -109,5 +147,7 @@ include __DIR__ . '/includes/head.php';
       </div>
     </div>
   </section>
+
+<?php pp_faq_section($page_faqs, 'Good to Know', 'Golf Simulator <em>FAQs</em>'); ?>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

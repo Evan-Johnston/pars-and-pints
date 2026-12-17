@@ -629,3 +629,23 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
     observer.observe(wrapper);
   }
 }());
+
+/* ── Analytics: count clicks on Book, Membership, Call and Directions links ── */
+(function () {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link || typeof window.gtag !== 'function') return;
+    const href = link.getAttribute('href') || '';
+    let name = '';
+    if (href.includes('yourgolfbooking.com') && href.includes('/memberships')) name = 'membership_click';
+    else if (href.includes('yourgolfbooking.com')) name = 'book_bay_click';
+    else if (href.startsWith('tel:')) name = 'phone_click';
+    else if (href.includes('maps.google') || href.includes('google.com/maps')) name = 'directions_click';
+    else if (href.includes('subject=Event')) name = 'event_inquiry_click';
+    if (!name) return;
+    window.gtag('event', name, {
+      link_text: (link.textContent || '').trim().slice(0, 60),
+      page_path: window.location.pathname,
+    });
+  });
+}());

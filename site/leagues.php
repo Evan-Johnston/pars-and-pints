@@ -1,8 +1,17 @@
 <?php
 $page_key         = 'leagues';
 $page_path        = '/leagues';
-$page_title       = 'Indoor Golf Leagues in Southaven, MS | TrackMan Simulator Leagues | Pars & Pints';
-$page_description = 'Join an indoor golf league in Southaven, MS. Season-long TrackMan simulator leagues for teams and solo golfers of every skill level at Pars & Pints.';
+$page_title       = 'Golf Simulator League in Southaven, MS | Indoor Golf Leagues | Pars & Pints';
+$page_description = 'Indoor golf leagues are coming to Pars & Pints in Southaven, MS. TrackMan simulator leagues for teams and solo golfers of every level. Get notified first.';
+$page_crumb       = 'Golf Leagues';
+$page_faqs = [
+    ['q' => 'What is a golf simulator league?',
+     'a' => 'Players or teams play scheduled rounds on TrackMan simulators over a season, with scores tracked on a leaderboard. It\'s a fun way to keep playing competitive golf all winter, whatever the weather.'],
+    ['q' => 'Do I need a handicap or a team to join?',
+     'a' => 'No. Our leagues are built for every level, and solo golfers are welcome. We\'ll share the format, schedule and pricing when sign-ups open.'],
+    ['q' => 'When does the next league start?',
+     'a' => 'League details are coming soon. <a href="/visit?subject=League+Inquiry#contact">Send us a message</a> and we\'ll let you know as soon as sign-ups open.'],
+];
 include __DIR__ . '/includes/head.php';
 ?>
 
@@ -58,5 +67,7 @@ include __DIR__ . '/includes/head.php';
       </div>
     </div>
   </section>
+
+<?php pp_faq_section($page_faqs, 'Good to Know', 'League <em>FAQs</em>'); ?>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

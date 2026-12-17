@@ -13,6 +13,15 @@ ErrorDocument 404 /404.php
 # ── Block direct access to cache directory ────
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # One address for the whole site: https://www.parsandpints.com
+  # (http:// and the bare domain used to load too, which splits Google's ranking signals)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?parsandpints\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://www.parsandpints.com%{REQUEST_URI} [R=301,L]
+
   RewriteRule ^cache/ - [F,L]
 
   # Block direct access to admin includes (config, db, auth)
@@ -35,6 +44,13 @@ ErrorDocument 404 /404.php
   RewriteRule ^(faqs)/?$ /faq [R=301,L]
   RewriteRule ^(private-events|party)/?$ /parties [R=301,L]
   RewriteRule ^events/?$ /calendar [R=301,L]
+  RewriteRule ^(birthday|birthdays|kids-parties|kids-birthday-parties)/?$ /birthday-parties [R=301,L]
+  RewriteRule ^(corporate|team-building|company-parties)/?$ /corporate-events [R=301,L]
+  RewriteRule ^(putt-putt|minigolf|mini-golf-southaven)/?$ /mini-golf [R=301,L]
+  RewriteRule ^(sports|watch-sports|bar)/?$ /sports-bar [R=301,L]
+  RewriteRule ^(memphis|golf-simulator-near-memphis|indoor-golf-memphis)/?$ /golf-simulator-memphis [R=301,L]
+  RewriteRule ^(things-to-do|things-to-do-southaven|date-night)/?$ /things-to-do-in-southaven [R=301,L]
+  RewriteRule ^(pricing|rates|prices)/?$ /indoor-golf#pricing [R=301,NE,L]
 
   # /page.php -> /page (one URL per page)
   RewriteCond %{THE_REQUEST} \s/([^.\s?]+)\.php[\s?] [NC]
@@ -83,16 +99,3 @@ ErrorDocument 404 /404.php
   Header always set Permissions-Policy      "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
-# ── Redirect www → non-www (update domain if needed) ─
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTP_HOST} ^www\.parsandpints\.com [NC]
-#   RewriteRule ^ https://parsandpints.com%{REQUEST_URI} [R=301,L]
-# </IfModule>
-
-# ── Force HTTPS (uncomment once SSL is active) ─
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} off
-#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-# </IfModule>

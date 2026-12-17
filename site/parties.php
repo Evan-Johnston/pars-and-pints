@@ -3,6 +3,7 @@ $page_key         = 'parties';
 $page_path        = '/parties';
 $page_title       = 'Golf Simulator Parties & Corporate Events in Southaven, MS | Pars & Pints';
 $page_description = 'Host a birthday party, corporate outing or team event on our TrackMan golf simulators in Southaven, MS. Private bays, a full bar and room for the whole group.';
+$page_crumb       = 'Parties & Events';
 include __DIR__ . '/includes/head.php';
 ?>
 
@@ -31,12 +32,12 @@ include __DIR__ . '/includes/head.php';
       <div class="section-label center">Perfect For</div>
       <h2 class="section-title center">Every Kind of <em>Get-Together</em></h2>
       <div class="card-grid card-grid-3">
-        <div class="info-card"><h3>Birthday Parties</h3><p>A birthday that's actually fun for every age, with golf, games and a celebration after.</p></div>
-        <div class="info-card"><h3>Corporate Outings</h3><p>Client entertainment, team building or a holiday party that beats another dinner reservation.</p></div>
+        <a href="/birthday-parties" class="info-card"><h3>Birthday Parties</h3><p>A birthday that's actually fun for every age, with golf, games and a celebration after.</p><span class="feature-tile-link">Birthday Parties &raquo;</span></a>
+        <a href="/corporate-events" class="info-card"><h3>Corporate Outings</h3><p>Client entertainment, team building or a holiday party that beats another dinner reservation.</p><span class="feature-tile-link">Corporate Events &raquo;</span></a>
         <div class="info-card"><h3>Bachelor &amp; Bachelorette</h3><p>Closest-to-the-pin challenges and long-drive contests, plus drinks at the bar.</p></div>
         <div class="info-card"><h3>Private Tournaments</h3><p>Run your own leaderboard competition for your company, club or charity.</p></div>
         <div class="info-card"><h3>Family Nights</h3><p>Kids and grandparents can play together. The simulator meets every golfer where they are.</p></div>
-        <div class="info-card"><h3>Watch Parties</h3><p>Catch the big game with your group between rounds.</p></div>
+        <a href="/sports-bar" class="info-card"><h3>Watch Parties</h3><p>Catch the big game with your group between rounds.</p><span class="feature-tile-link">Sports Bar &raquo;</span></a>
       </div>
     </div>
   </section>
