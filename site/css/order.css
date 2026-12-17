@@ -29,7 +29,7 @@
   overflow: hidden;
   background:
     linear-gradient(135deg, rgba(13,32,24,0.76) 0%, rgba(13,32,24,0.94) 100%),
-    url("../assets/logos/Food_Club.webp") center/cover;
+    url("../assets/logos/food-club-800.jpg") center/cover;
   border-bottom: 1px solid var(--border, rgba(201, 168, 76, 0.18));
   padding: 9rem 0 3rem;
   text-align: center;

@@ -238,3 +238,27 @@ a.info-card:hover .feature-tile-link { color: var(--gold-light); transform: tran
 .membership-doc-image { background: transparent; }
 .membership-doc-image img { display: block; width: 100%; height: auto; }
 @media (max-width: 700px) { .membership-doc object { height: 70vh; } }
+
+/* ── Pricing cards (/indoor-golf#pricing) ─────────────────── */
+.price-card { text-align: center; }
+.price-big {
+  font-family: var(--font-serif);
+  font-size: 2.6rem !important;
+  font-weight: 700;
+  color: var(--gold) !important;
+  line-height: 1.1;
+  margin: 0.4rem 0 0.6rem;
+}
+.price-big span { font-family: var(--font-sans, inherit); font-size: 1rem; color: var(--text-muted); font-weight: 500; margin-left: 0.15rem; }
+
+/* ── Long-form copy on landing pages ──────────────────────── */
+.prose { max-width: 760px; margin: 0 auto; }
+.prose p, .prose li { color: rgba(242,237,229,0.86); line-height: 1.75; font-size: 1.02rem; }
+.prose h2 { margin-top: 2.5rem; }
+.prose h3 { margin-top: 1.75rem; color: var(--gold); font-size: 1.2rem; }
+.prose ul { padding-left: 1.2rem; margin: 0.75rem 0 1.25rem; }
+.prose li { margin-bottom: 0.4rem; }
+.prose a { color: var(--gold); }
+
+/* Second list in the footer's Location column */
+.footer-subhead { margin-top: 1.75rem; }

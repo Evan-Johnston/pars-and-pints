@@ -27,7 +27,7 @@ function pp_nav_items(array $items, string $current): void {
       </div>
 
       <a href="/" class="nav-logo" aria-label="Pars &amp; Pints — Home">
-        <img src="/assets/logos/Pars%20Logo.svg" alt="Pars &amp; Pints" class="nav-logo-mark" />
+        <img src="/assets/logos/pars-logo.svg" alt="Pars &amp; Pints" class="nav-logo-mark" />
       </a>
 
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">

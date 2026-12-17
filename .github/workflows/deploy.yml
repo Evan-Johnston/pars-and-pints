@@ -4,7 +4,7 @@
 #   1. In cPanel → FTP Accounts, create an FTP account whose directory is the site's
 #      folder, parsandpints.com (so it can't touch anything outside the website).
 #   2. In GitHub → Settings → Secrets and variables → Actions, add:
-#        FTP_SERVER    e.g. ftp.parsandpints.com
+#        FTP_SERVER    the cPanel server name (dfw-s07.nixihost.com), which matches its SSL certificate
 #        FTP_USERNAME  the full FTP username, e.g. deploy@parsandpints.com
 #        FTP_PASSWORD  that account's password
 #
@@ -16,18 +16,43 @@ name: Deploy to cPanel
 on:
   push:
     branches: [main]
+  pull_request: # runs the page check (not the deploy) on every pull request
   workflow_dispatch: # lets you re-run a deploy by hand from the Actions tab
-
-concurrency:
-  group: deploy-cpanel
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
+  # Runs every page with PHP before anything is uploaded. If a page has a PHP
+  # error, missing title/H1/canonical or broken structured data, the deploy stops.
+  check:
     runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: PHP syntax check
+        run: |
+          php -v
+          find site -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Render every page and check its SEO basics
+        run: |
+          php -d display_errors=1 -d error_reporting=E_ALL -S 127.0.0.1:8080 -t site > /tmp/php-server.log 2>&1 &
+          sleep 2
+          php .github/scripts/check-site.php http://127.0.0.1:8080 site/sitemap.xml
+
+      - name: Show PHP server log
+        if: failure()
+        run: cat /tmp/php-server.log
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-cpanel
+      cancel-in-progress: false
     steps:
       - name: Check out the code
         uses: actions/checkout@v4

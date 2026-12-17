@@ -1,7 +1,8 @@
 <?php
 $page_key         = 'visit';
 $page_path        = '/visit';
-$page_title       = 'Visit Pars & Pints | Hours, Directions & Contact | Southaven, MS';
+$page_title       = 'Hours & Directions | Pars & Pints, Silo Square, Southaven, MS';
+$page_crumb       = 'Visit Us';
 $page_description = 'Pars & Pints is at 2842 May Blvd, Suite 105 in Silo Square, Southaven, MS. Open daily, with 24/7 golf for members. Get directions, hours and contact us.';
 include __DIR__ . '/includes/head.php';
 ?>
