@@ -90,7 +90,7 @@ function sq_request(string $method, string $path, ?array $payload = null): array
 
 /**
  * Compare codes ignoring case, spaces and punctuation, so a customer typing
- * ROCKFAMILYTOGO matches a Square discount named "Rock Family To-Go".
+ * SAMPLECODE matches a Square discount named "Sample Code".
  */
 function normalize_discount_code(string $code): string
 {

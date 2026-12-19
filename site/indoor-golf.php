@@ -1,13 +1,13 @@
 <?php
 $page_key         = 'golf';
 $page_path        = '/indoor-golf';
-$page_title       = 'Golf Simulator Southaven, MS | TrackMan Bays from $25/hr | Pars & Pints';
-$page_description = 'Rent a private TrackMan golf simulator bay in Southaven, MS from $25/hour per bay. Play famous courses, practice, or play golf games. Walk-ins welcome, 24/7 for members.';
+$page_title       = 'Indoor Golf in Southaven, MS | TrackMan Bays from $25/hr | Pars & Pints';
+$page_description = 'Rent a private TrackMan golf simulator bay in Southaven, MS from $25/hour per bay. Play famous courses, practice, or play golf games. Open 24/7 to everyone.';
 $page_crumb       = 'Indoor Golf';
 $BOOK_URL_ATTR = 'https://yourgolfbooking.com/venues/pars-and-pints/booking';
 $page_faqs = [
     ['q' => 'How much does it cost to rent a golf simulator in Southaven?',
-     'a' => 'At Pars &amp; Pints a bay is $12.50 per half hour off-peak ($25/hour) and $17.50 per half hour at peak ($35/hour, 1 PM to 10:30 PM). The price is per bay, not per player, so bring friends and split it.'],
+     'a' => 'Monday to Thursday a bay is $25 per hour, or $35 from 1 PM to 10:30 PM. Friday is $25 before 10 AM, $40 until 4 PM and $55 after that. Saturday is $25 before 9 AM and $55 from then on. Sunday is $45 from 9 AM to 10 PM and $25 the rest of the day. The price is per bay, not per player.'],
     ['q' => 'How many people can play in one bay?',
      'a' => 'A bay works well for a group of friends taking turns. If you\'re bringing a bigger group, book two or all three bays, or <a href="/visit?subject=Event+Booking#contact">ask us about an event</a>.'],
     ['q' => 'Do I need my own clubs?',
@@ -15,9 +15,9 @@ $page_faqs = [
     ['q' => 'How long does 18 holes take on a golf simulator?',
      'a' => 'It depends on your group size, pace and settings like auto-putting. Solo players move much faster than on a real course. Groups of three or four usually book 2 hours or more for a full 18, or play 9 holes in a shorter session.'],
     ['q' => 'Can I walk in without a reservation?',
-     'a' => 'Yes, walk-ins are welcome whenever a bay is open during public hours. Evenings and weekends fill up, so <a href="' . $BOOK_URL_ATTR . '" target="_blank" rel="noopener">booking online</a> guarantees your time.'],
+     'a' => 'Yes, walk-ins are welcome whenever the bar is open and a bay is free. Evenings and weekends fill up, so <a href="' . $BOOK_URL_ATTR . '" target="_blank" rel="noopener">booking online</a> guarantees your time.'],
     ['q' => 'Is Pars & Pints open 24/7?',
-     'a' => 'Golf is 24/7 for <a href="/memberships">members</a>. Public hours are Sunday to Thursday 12 PM to 10 PM, and Friday and Saturday 12 PM to midnight.'],
+     'a' => 'Yes, golf is open 24/7 to everyone, and you don\'t need a membership. Book a bay online for any hour. Bar and walk-in hours are Sunday to Thursday 12 PM to 10 PM, and Friday and Saturday 12 PM to midnight.'],
 ];
 $page_schema = [[
     '@type'       => 'Service',
@@ -25,7 +25,7 @@ $page_schema = [[
     'serviceType' => 'Indoor golf simulator rental',
     'provider'    => ['@id' => 'https://www.parsandpints.com/#business'],
     'areaServed'  => 'Southaven, MS',
-    'description' => 'Private TrackMan golf simulator bays, with 24/7 access for members.',
+    'description' => 'Private TrackMan golf simulator bays, open 24/7 to everyone.',
 ]];
 include __DIR__ . '/includes/head.php';
 ?>
@@ -35,7 +35,7 @@ include __DIR__ . '/includes/head.php';
     <div class="container page-hero-inner">
       <div class="section-label gold-on-dark">Powered by TrackMan</div>
       <h1>Golf Simulators in <em>Southaven, MS</em></h1>
-      <p class="page-hero-sub">Three private TrackMan golf simulator bays at Silo Square, from $<?= $PRICE_FROM ?> an hour per bay. Play in any weather, all year long, and get 24/7 access as a member.</p>
+      <p class="page-hero-sub">Three private TrackMan golf simulator bays at Silo Square, from $<?= $PRICE_FROM ?> an hour per bay. Open 24/7 to everyone, in any weather.</p>
       <div class="hero-ctas">
         <a href="<?= $BOOK_URL ?>" target="_blank" rel="noopener" class="btn btn-primary">Book a Bay &raquo;</a>
         <a href="/memberships" class="btn btn-ghost">Memberships &raquo;</a>
@@ -46,7 +46,7 @@ include __DIR__ . '/includes/head.php';
   <section class="section">
     <div class="container container-narrow">
       <h2 class="section-title center">Real Golf. <em>Any Weather.</em></h2>
-      <p class="about-lead">Our simulators run on TrackMan, the same launch monitor technology tour pros use to dial in their game. Every swing is measured, so you see club speed, ball speed, launch angle, spin and carry the moment you hit. Use the practice range to work on your game, or play 18 on famous courses from around the world. Golf isn't seasonal at Pars &amp; Pints, and for members it's 24/7.</p>
+      <p class="about-lead">Our simulators run on TrackMan, the same launch monitor technology tour pros use to dial in their game. Every swing is measured, so you see club speed, ball speed, launch angle, spin and carry the moment you hit. Use the practice range to work on your game, or play 18 on famous courses from around the world. The bays are open all year, 24/7.</p>
     </div>
   </section>
 
@@ -56,8 +56,8 @@ include __DIR__ . '/includes/head.php';
       <h2 class="section-title center">Everything You Need to <em>Play Better</em></h2>
       <div class="card-grid card-grid-3">
         <div class="info-card">
-          <h3>24/7 for Members</h3>
-          <p>Early bird, night owl or shift worker: members can play any hour of the day. <a href="/memberships" class="info-link">See memberships</a>.</p>
+          <h3>Open 24/7</h3>
+          <p>Before work, after a late shift or at 2 AM. Anyone can book any hour, with no membership needed.</p>
         </div>
         <div class="info-card">
           <h3>TrackMan Technology</h3>
@@ -88,12 +88,21 @@ include __DIR__ . '/includes/head.php';
       <div class="section-label center">Pricing</div>
       <h2 class="section-title center">Golf Simulator <em>Prices</em></h2>
       <p class="section-sub center">Prices are per bay, not per player. Bring your group and split it.</p>
-      <div class="card-grid card-grid-3">
-        <div class="info-card price-card"><h3>Off-Peak</h3><p class="price-big">$<?= $PRICE_FROM ?><span>/hour</span></p><p>$12.50 per half hour. Before 1 PM and after 10:30 PM.</p></div>
-        <div class="info-card price-card"><h3>Peak</h3><p class="price-big">$<?= $PRICE_PEAK ?><span>/hour</span></p><p>$17.50 per half hour. 1 PM to 10:30 PM.</p></div>
-        <div class="info-card price-card"><h3>Members</h3><p class="price-big">24/7</p><p>Play any hour of the day with a membership. <a href="/memberships" class="info-link">See options</a>.</p></div>
-      </div>
-      <p class="section-sub center" style="margin-top:1.5rem;font-size:0.9rem;">Current rates are always shown when you book. Prices can change for holidays and special events.</p>
+      <table class="rate-table">
+        <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Per hour</th></tr></thead>
+        <?php foreach ($BAY_RATES as $day => $rates): ?>
+        <tbody>
+          <?php foreach ($rates as $i => [$hours, $price]): ?>
+          <tr>
+            <?php if ($i === 0): ?><th scope="rowgroup" rowspan="<?= count($rates) ?>"><?= e($day) ?></th><?php endif; ?>
+            <td><?= e($hours) ?></td>
+            <td class="rate">$<?= $price ?></td>
+          </tr>
+          <?php endforeach; ?>
+        </tbody>
+        <?php endforeach; ?>
+      </table>
+      <p class="rate-note">Book by the half hour. Holidays and special events can differ, so the <a href="<?= $BOOK_URL ?>" target="_blank" rel="noopener" class="info-link">booking page</a> always has the final price. Play often? <a href="/memberships" class="info-link">See memberships</a>.</p>
     </div>
   </section>
 
@@ -110,7 +119,7 @@ include __DIR__ . '/includes/head.php';
       <div class="section-label center">How It Works</div>
       <h2 class="section-title center">Book in <em>Three Steps</em></h2>
       <ol class="steps">
-        <li><span class="step-num">1</span><h3>Pick a time</h3><p>Choose a bay and time online. Members can book any hour.</p></li>
+        <li><span class="step-num">1</span><h3>Pick a time</h3><p>Choose a bay and time online. Every hour of the day is open.</p></li>
         <li><span class="step-num">2</span><h3>Show up</h3><p>Head to Silo Square in Southaven. Your bay is ready.</p></li>
         <li><span class="step-num">3</span><h3>Play</h3><p>Grab a club and start swinging. The bar is right there when you want it.</p></li>
       </ol>
@@ -126,9 +135,9 @@ include __DIR__ . '/includes/head.php';
     <div class="parallax-content">
       <div class="container">
         <div class="parallax-text">
-          <div class="section-label gold-on-dark">Play More, Pay Less</div>
+          <div class="section-label gold-on-dark">Play Often?</div>
           <h2>Memberships</h2>
-          <p>Members get 24/7 access to the bays. If you play regularly, it's the best way to get more time on TrackMan. See the current options and perks.</p>
+          <p>If you're here most weeks, compare a membership with the hourly rate. The current options are on the memberships page.</p>
           <div class="parallax-ctas">
             <a href="/memberships" class="btn btn-primary btn-lg">View Memberships &raquo;</a>
           </div>

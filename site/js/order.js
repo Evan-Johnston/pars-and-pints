@@ -501,8 +501,39 @@ function applyEstimateTotals(estimate) {
   summaryTax.textContent = fmtCents(estimate.tax || 0);
   summaryDiscount.textContent = '-' + fmtCents(estimate.discount || 0);
   summaryDiscountRow.hidden = !(estimate.discount > 0);
-  summaryTotal.textContent = fmtCents(estimate.total || cartTotal());
-  payTotal.textContent = fmtCents(estimate.total || cartTotal());
+  // ?? not ||: a 100% discount makes the total 0, and 0 is a real total
+  const total = estimate.total ?? cartTotal();
+  summaryTotal.textContent = fmtCents(total);
+  payTotal.textContent = fmtCents(total);
+  updateFreeOrderUI();
+}
+
+// True when a discount covers the whole order, so there is nothing to charge
+function isFreeOrder() {
+  return !splitPaymentState && !!latestEstimate && latestEstimate.total === 0 && latestEstimate.discount > 0;
+}
+
+// Free orders don't need card details: hide the payment fields and relabel the button
+function updateFreeOrderUI() {
+  const free = isFreeOrder();
+  document.querySelectorAll('.payment-method-tabs, .payment-entry, .checkout-secure-note').forEach(el => {
+    el.style.display = free ? 'none' : '';
+  });
+  const note = $('free-order-note');
+  if (note) note.hidden = !free;
+  payTotal.style.display = free ? 'none' : '';
+  if (!splitPaymentState && btnPayLabel.firstChild) btnPayLabel.firstChild.nodeValue = free ? 'Place Order' : 'Pay ';
+  if (free) btnPay.disabled = false;
+}
+
+// Forget the last estimate (bad code, changed cart) so an old $0 total can't linger
+function clearEstimate() {
+  latestEstimate = null;
+  const total = cartTotal();
+  summaryDiscountRow.hidden = true;
+  summaryTotal.textContent = fmtCents(total);
+  payTotal.textContent = fmtCents(total);
+  updateFreeOrderUI();
 }
 
 // Inline feedback under the discount code box
@@ -529,6 +560,7 @@ async function refreshOrderEstimate({ showErrors = false } = {}) {
     const result = await r.json();
     if (seq !== estimateSeq) return true;
     if (!result.success) {
+      clearEstimate();
       const msg = result.error || 'Could not calculate tax';
       if (/discount/i.test(msg)) setDiscountStatus('error', 'That code isn\u2019t valid. Check the spelling or ask our staff.');
       throw new Error(msg);
@@ -572,7 +604,7 @@ async function initSquareCard() {
   } catch (err) {
     sqCardError.textContent = err.message || 'Could not load payment form. Refresh and try again.';
     sqCardError.hidden = false;
-    btnPay.disabled = true;
+    btnPay.disabled = !isFreeOrder();
   }
 }
 
@@ -590,7 +622,7 @@ async function initSquareGiftCard() {
   } catch (err) {
     sqGiftCardError.textContent = err.message || 'Could not load gift card form. Refresh and try again.';
     sqGiftCardError.hidden = false;
-    btnPay.disabled = true;
+    btnPay.disabled = !isFreeOrder();
   }
 }
 
@@ -693,7 +725,9 @@ checkoutForm.addEventListener('submit', async e => {
     if (!estimateReady) return;
   }
 
-  if (!paymentSource) {
+  const freeOrder = isFreeOrder();
+
+  if (!freeOrder && !paymentSource) {
     showCheckoutError('Payment form not ready. Please refresh and try again.');
     return;
   }
@@ -701,12 +735,15 @@ checkoutForm.addEventListener('submit', async e => {
   setPayLoading(true);
 
   // Tokenise the active Square payment method.
-  let tokenResult;
-  try {
-    tokenResult = await paymentSource.tokenize();
-  } catch (err) {
-    showCheckoutError(paymentLabel + ' error: ' + err.message);
-    return;
+  // Free orders skip this: there is nothing to charge.
+  let tokenResult = { status: 'OK', token: '' };
+  if (!freeOrder) {
+    try {
+      tokenResult = await paymentSource.tokenize();
+    } catch (err) {
+      showCheckoutError(paymentLabel + ' error: ' + err.message);
+      return;
+    }
   }
 
   if (tokenResult.status !== 'OK') {
@@ -768,6 +805,11 @@ checkoutForm.addEventListener('submit', async e => {
   }
   cart = [];
   splitPaymentState = null;
+  latestEstimate = null;
+  if (discountCode) discountCode.value = '';
+  setDiscountStatus('', '');
+  setPayLoading(false);
+  updateFreeOrderUI();
   if (btnPayLabel.firstChild) btnPayLabel.firstChild.nodeValue = 'Pay ';
   updateCartUI();
   showStep('confirm');

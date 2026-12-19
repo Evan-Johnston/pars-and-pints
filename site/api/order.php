@@ -62,7 +62,9 @@ $custName = trim((string)($customer['name'] ?? ''));
 $discountCode = strtoupper(trim((string)($body['discount_code'] ?? '')));
 
 // Basic validation
-if (!$sourceId) {
+// A card/gift card token is required unless a discount makes the order free
+// (that is confirmed with Square below, never taken from the browser).
+if (!$sourceId && ($action === 'complete_split' || $discountCode === '')) {
     http_response_code(400);
     echo json_encode(['error' => 'Missing source_id']);
     exit;
@@ -152,7 +154,7 @@ function sq_payment_error(array $res, string $fallback): string
 
 /**
  * Compare codes ignoring case, spaces and punctuation, so a customer typing
- * ROCKFAMILYTOGO matches a Square discount named "Rock Family To-Go".
+ * SAMPLECODE matches a Square discount named "Sample Code".
  */
 function normalize_discount_code(string $code): string
 {
@@ -307,6 +309,19 @@ if ($discountCode !== '') {
     ]];
 }
 
+// No payment token: only continue if Square itself says the total is $0.
+if (!$sourceId) {
+    $calcOrder = $orderPayload['order'];
+    unset($calcOrder['fulfillments']);
+    $calcRes = sq_post('/orders/calculate', ['order' => $calcOrder]);
+    $calcTotal = $calcRes['body']['order']['total_money']['amount'] ?? null;
+    if ($calcRes['status'] !== 200 || $calcTotal !== 0) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Payment details are required for this order']);
+        exit;
+    }
+}
+
 $orderRes = sq_post('/orders', $orderPayload);
 
 if ($orderRes['status'] !== 200) {
@@ -319,6 +334,30 @@ if ($orderRes['status'] !== 200) {
 $order      = $orderRes['body']['order'];
 $orderId    = $order['id'];
 $totalCents = $order['total_money']['amount'] ?? 0;
+
+// Fully discounted order: Square rejects $0 payments, so close the order
+// with no payments attached instead.
+if ($totalCents === 0) {
+    $payOrderRes = pay_square_order($orderId, []);
+    if ($payOrderRes['status'] !== 200) {
+        http_response_code(502);
+        echo json_encode(['error' => sq_payment_error($payOrderRes, 'Could not complete order'), 'order_id' => $orderId]);
+        exit;
+    }
+    echo json_encode([
+        'success'     => true,
+        'order_id'    => $orderId,
+        'payment_id'  => null,
+        'receipt_url' => null,
+        'total'       => 0,
+    ]);
+    exit;
+}
+if (!$sourceId) {
+    http_response_code(400);
+    echo json_encode(['error' => 'Payment details are required for this order', 'order_id' => $orderId]);
+    exit;
+}
 
 // Step 2: Process Payment (linked to the order)
 $payPayload = [

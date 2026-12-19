@@ -2,7 +2,7 @@
 $page_key         = 'faq';
 $page_path        = '/faq';
 $page_title       = 'FAQs | Indoor Golf Questions | Pars & Pints Southaven, MS';
-$page_description = 'Answers to common questions about indoor golf, 24/7 memberships, TrackMan simulator bays, booking, leagues, parties and the bar at Pars & Pints in Southaven, MS.';
+$page_description = 'Answers to common questions about indoor golf, 24/7 golf, TrackMan simulator bays, booking, leagues, parties and the bar at Pars & Pints in Southaven, MS.';
 
 // FAQs are edited in the admin panel. Render them on the server so Google can read them.
 $faqs    = [];

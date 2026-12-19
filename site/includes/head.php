@@ -20,14 +20,20 @@ require_once __DIR__ . '/seo.php';
 $SITE_URL  = 'https://www.parsandpints.com';
 $BOOK_URL  = 'https://yourgolfbooking.com/venues/pars-and-pints/booking';
 $MEMBER_URL = 'https://yourgolfbooking.com/venues/pars-and-pints/memberships';
-$ASSET_V   = '20261217b';
+$ASSET_V   = '20261219';
 
-// Bay prices from the booking site (per bay, not per player). Update here if they change.
-$PRICE_FROM = 25;   // per hour, off-peak
-$PRICE_PEAK = 35;   // per hour, 1 PM to 10:30 PM
+// Bay prices per hour from the booking site (per bay, not per player). Update here if they change.
+$PRICE_FROM = 25;   // lowest rate, any day
+$PRICE_MAX  = 55;   // highest rate, Friday evening and Saturday
+$BAY_RATES  = [     // day => [[hours, price per hour], ...]
+    'Monday to Thursday' => [['1 PM to 10:30 PM', 35], ['All other hours', 25]],
+    'Friday'             => [['Midnight to 10 AM', 25], ['10 AM to 4 PM', 40], ['4 PM to midnight', 55]],
+    'Saturday'           => [['Midnight to 9 AM', 25], ['9 AM to midnight', 55]],
+    'Sunday'             => [['9 AM to 10 PM', 45], ['All other hours', 25]],
+];
 
 $page_title       = $page_title       ?? 'Pars & Pints | Indoor Golf in Southaven, MS';
-$page_description = $page_description ?? 'Indoor golf in Southaven, MS with 24/7 access for members. 3 TrackMan golf simulator bays at Silo Square, plus leagues, tournaments, parties and a full bar.';
+$page_description = $page_description ?? '24/7 indoor golf in Southaven, MS, open to everyone. 3 TrackMan golf simulator bays at Silo Square, plus leagues, tournaments, parties and a full bar.';
 $page_path        = $page_path        ?? '/';
 $page_key         = $page_key         ?? '';
 $page_body_class  = $page_body_class  ?? '';
@@ -44,7 +50,7 @@ $business = [
     '@id'         => $SITE_URL . '/#business',
     'name'        => 'Pars & Pints',
     'alternateName' => ['Pars and Pints', 'Pars & Pints Golf Simulator Bar', 'Pars & Pints Southaven'],
-    'description' => 'Golf simulator bar and indoor golf in Southaven, MS: 3 TrackMan golf simulator bays from $' . $PRICE_FROM . '/hour, 24/7 access for members, virtual mini golf, leagues, tournaments, birthday and corporate parties, live sports and a full bar at Silo Square.',
+    'description' => 'Golf simulator bar and indoor golf in Southaven, MS: 3 TrackMan golf simulator bays from $' . $PRICE_FROM . '/hour, open 24/7 to everyone, virtual mini golf, leagues, tournaments, birthday and corporate parties, live sports and a full bar at Silo Square.',
     'url'         => $SITE_URL . '/',
     'image'       => $og_image,
     'logo'        => $SITE_URL . '/assets/logos/pars-logo.svg',
@@ -64,7 +70,7 @@ $business = [
     'currenciesAccepted' => 'USD',
     'publicAccess'       => true,
     'amenityFeature'     => array_map(fn($n) => ['@type' => 'LocationFeatureSpecification', 'name' => $n, 'value' => true], [
-        'TrackMan golf simulators', '24/7 member access', 'Full bar', 'Food menu',
+        'TrackMan golf simulators', '24/7 golf access', 'Full bar', 'Food menu',
         'Live sports on TV', 'Private event space', 'Family friendly', 'Walk-ins welcome',
     ]),
     'makesOffer'  => [[
@@ -73,12 +79,13 @@ $business = [
         'url'           => $BOOK_URL,
         'priceSpecification' => [
             '@type'         => 'UnitPriceSpecification',
-            'price'         => $PRICE_FROM,
+            'minPrice'      => $PRICE_FROM,
+            'maxPrice'      => $PRICE_MAX,
             'priceCurrency' => 'USD',
-            'unitText'      => 'per bay per hour (off-peak)',
+            'unitText'      => 'per bay per hour',
         ],
     ]],
-    // Public hours (members have 24/7 golf access on top of these)
+    // Bar and walk-in hours (golf bays can be booked online 24/7)
     'openingHoursSpecification' => [
         [
             '@type'     => 'OpeningHoursSpecification',

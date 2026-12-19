@@ -17,7 +17,7 @@ include __DIR__ . '/includes/head.php';
 
   <section class="section section-about">
     <div class="container container-narrow">
-      <p class="about-lead">Dublin-born owner Aaron Rock and his wife Sarah opened Pars &amp; Pints as Southaven's first true golf simulator bar: a hybrid Irish pub and TrackMan-powered playground built for everyone from weekend duffers to scratch golfers. Today members can play 24/7, so the game never has to wait.</p>
+      <p class="about-lead">Dublin-born owner Aaron Rock and his wife Sarah opened Pars &amp; Pints as Southaven's first true golf simulator bar: a hybrid Irish pub and TrackMan-powered playground built for everyone from weekend duffers to scratch golfers. Today the bays are open 24/7 to everyone.</p>
       <div class="about-quote">
         <p>&ldquo;You can never beat an Irish pub. I started playing golf during COVID and fell in love with the game. So this is going to be more of a modern sports bar and an Irish bar with golf simulators in the back.&rdquo;</p>
         <cite>&mdash; Aaron Rock, Owner</cite>

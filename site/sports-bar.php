@@ -35,7 +35,7 @@ include __DIR__ . '/includes/head.php';
     <div class="container prose">
       <h2 class="section-title center">Game Day <em>at Pars &amp; Pints</em></h2>
       <p>Pars &amp; Pints is an Irish-inspired sports pub in the heart of Silo Square in Southaven. Grab a seat at the bar for Sunday football, a Saturday in the SEC, a UFC fight night or the final round of a major, with the game on our TVs and a pint in your hand.</p>
-      <p>What makes us different from every other sports bar in Southaven is what's behind the bar: three TrackMan golf simulators. Book a bay for your group and play a round during the game, settle a halftime long-drive bet, or keep the party going after the final whistle.</p>
+      <p>There are also three TrackMan golf simulators. Book a bay for your group and play a round during the game, settle a halftime long-drive bet.</p>
     </div>
   </section>
 
@@ -46,9 +46,9 @@ include __DIR__ . '/includes/head.php';
       <div class="card-grid card-grid-3">
         <div class="info-card"><h3>Football</h3><p>NFL Sundays and college football Saturdays, all season long.</p></div>
         <div class="info-card"><h3>Golf</h3><p>PGA Tour events and every major. Then go play the course yourself.</p></div>
-        <div class="info-card"><h3>UFC Fight Nights</h3><p>The big fights with a crowd and a full bar.</p></div>
+        <div class="info-card"><h3>UFC Fight Nights</h3><p>The big fights, with a full bar.</p></div>
         <div class="info-card"><h3>Soccer</h3><p>Premier League mornings and World Cup matches in a real pub atmosphere.</p></div>
-        <div class="info-card"><h3>NBA &amp; MLB</h3><p>Basketball and baseball on the TVs most nights.</p></div>
+        <div class="info-card"><h3>NBA &amp; MLB</h3><p>Basketball and baseball on the TVs in season.</p></div>
         <div class="info-card"><h3>Watch Parties</h3><p>Reserve bays for your group for the big game. <a href="/parties" class="info-link">Plan a party</a>.</p></div>
       </div>
     </div>

@@ -9,7 +9,7 @@ $page_faqs = [
     ['q' => 'Is Pars & Pints good for a kids birthday party?',
      'a' => 'Yes. We\'re family friendly and the simulators have easy, fun modes like virtual mini golf, closest to the pin and long drive, so kids who have never played golf still have a great time. Parents can relax with food and drinks nearby.'],
     ['q' => 'How much does a birthday party cost?',
-     'a' => 'Bays start at $25 per hour per bay off-peak and $35 per hour at peak, not per person. Food and drinks are extra. For larger parties, <a href="/visit?subject=Event+Booking#contact">send us your details</a> and we\'ll put together options.'],
+     'a' => 'Bays run from $25 to $55 per hour depending on the day and time. Weekends cost more. The price is per bay, not per person. Food and drinks are extra. For larger parties, <a href="/visit?subject=Event+Booking#contact">send us your details</a> and we\'ll put together options.'],
     ['q' => 'How many kids can come?',
      'a' => 'One bay is great for a small group taking turns. For bigger parties, reserve two or all three bays so everyone gets plenty of swings.'],
     ['q' => 'Can we bring a cake?',

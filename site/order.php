@@ -186,6 +186,8 @@ include __DIR__ . '/includes/head.php';
               <p id="sq-gift-card-error" class="field-error" hidden></p>
             </div>
 
+            <p id="free-order-note" class="free-order-note" hidden>Your discount covers the whole order, so there's nothing to pay. Just place your order.</p>
+
             <p id="checkout-error" class="checkout-error" hidden></p>
 
             <button type="submit" id="btn-pay" class="btn btn-primary btn-full btn-pay">
