@@ -4,16 +4,16 @@ $membership = pp_membership_current();
 
 $page_key         = 'memberships';
 $page_path        = '/memberships';
-$page_title       = 'Golf Simulator Memberships | 24/7 Access | Pars & Pints Southaven, MS';
-$page_description = 'Golf simulator memberships in Southaven, MS with 24/7 access to our TrackMan bays. See current Pars & Pints membership options, perks and pricing.';
+$page_title       = 'Golf Simulator Memberships in Southaven, MS | Pars & Pints';
+$page_description = 'Golf simulator memberships in Southaven, MS for people who play our TrackMan bays often. See current Pars & Pints membership options, perks and pricing.';
 $page_crumb       = 'Memberships';
 $page_faqs = [
     ['q' => 'What does a Pars & Pints membership include?',
-     'a' => 'Members get 24/7 access to our TrackMan golf simulator bays in Southaven, so you can play early in the morning, late at night or any time in between. The current plans and perks are shown above.'],
+     'a' => 'Plans change from time to time. This page and our booking site always have the current options, prices and perks.'],
     ['q' => 'Is a membership worth it?',
-     'a' => 'If you play more than a couple of times a month, or want to practice on your own schedule, a membership is usually the best value. If you play now and then, you can always <a href="/indoor-golf#pricing">book a bay by the hour</a> instead.'],
+     'a' => 'It depends on how often you play. Compare the plan price with our <a href="/indoor-golf#pricing">hourly rates</a>. If you only play now and then, booking by the hour may suit you better.'],
     ['q' => 'Can I play without a membership?',
-     'a' => 'Yes. Anyone can book a bay or walk in during public hours. Membership adds 24/7 access.'],
+     'a' => 'Yes. The bays are open 24/7 to everyone, and anyone can book online.'],
     ['q' => 'How do I sign up?',
      'a' => 'Use the Sign Up Online button on this page, or ask our staff next time you visit. Questions? Call <a href="tel:6627336363">(662) 733-6363</a>.'],
 ];
@@ -23,9 +23,9 @@ include __DIR__ . '/includes/head.php';
   <section class="page-hero page-hero-short" style="--hero-img:url('/assets/logos/Bays.webp');">
     <div class="page-hero-overlay"></div>
     <div class="container page-hero-inner">
-      <div class="section-label gold-on-dark">24/7 Access</div>
+      <div class="section-label gold-on-dark">For Regulars</div>
       <h1>Golf Simulator <em>Memberships</em></h1>
-      <p class="page-hero-sub">Members get 24/7 access to our TrackMan bays, so you can play whenever it suits you.</p>
+      <p class="page-hero-sub">For golfers who play our TrackMan bays often. See the current plans, prices and perks.</p>
       <div class="hero-ctas">
         <a href="<?= $MEMBER_URL ?>" target="_blank" rel="noopener" class="btn btn-primary">Become a Member &raquo;</a>
         <?php if ($membership): ?><a href="#options" class="btn btn-ghost">See Options</a><?php endif; ?>
@@ -73,7 +73,7 @@ include __DIR__ . '/includes/head.php';
     <div class="container">
       <h2 class="section-title center">Why <em>Become a Member</em></h2>
       <div class="card-grid card-grid-3">
-        <div class="info-card"><h3>24/7 Access</h3><p>Play any hour of the day or night. Early mornings, late nights, whenever works for you.</p></div>
+        <div class="info-card"><h3>Play on Your Schedule</h3><p>The bays are open 24/7, so practice fits around work and family.</p></div>
         <div class="info-card"><h3>TrackMan Every Time</h3><p>Tour-grade shot data on every swing, so you can actually see your game improve.</p></div>
         <div class="info-card"><h3>Play Year-Round</h3><p>No weather delays and no off-season. Keep your swing sharp all year.</p></div>
       </div>

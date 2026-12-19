@@ -1203,3 +1203,6 @@ body.modal-open { overflow: hidden; }
 /* Discount code feedback */
 .discount-code-note.is-ok    { color: #7fd69a; font-weight: 600; }
 .discount-code-note.is-error { color: #f08a7e; font-weight: 600; }
+
+/* Shown instead of the card fields when a discount covers the whole order */
+.free-order-note { color: var(--gold-pale); line-height: 1.6; margin: 0 0 1.25rem; }

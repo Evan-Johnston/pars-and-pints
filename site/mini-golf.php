@@ -10,7 +10,7 @@ $page_faqs = [
     ['q' => 'Is it good for kids?',
      'a' => 'Yes. Kids love the mini golf and target games, and there\'s no long walk between holes. Pars &amp; Pints is family friendly and a popular spot for <a href="/birthday-parties">birthday parties</a>.'],
     ['q' => 'How much does it cost?',
-     'a' => 'You rent the whole bay, not per player: from $25 per hour off-peak and $35 per hour at peak. Switch between mini golf, games and real courses as often as you like. <a href="/indoor-golf#pricing">See pricing</a>.'],
+     'a' => 'You rent the whole bay, not per player: $25 to $55 per hour depending on the day and time. Switch between mini golf, games and real courses as often as you like. <a href="/indoor-golf#pricing">See pricing</a>.'],
     ['q' => 'What other golf games can we play?',
      'a' => 'Closest to the pin, long drive contests, target challenges and full rounds on famous courses. Mix and match during your session.'],
 ];
@@ -40,8 +40,8 @@ include __DIR__ . '/includes/head.php';
 
   <section class="section">
     <div class="container prose">
-      <h2 class="section-title center">Mini Golf, <em>Reimagined</em></h2>
-      <p>Our TrackMan golf simulators do a lot more than full rounds of golf. Pick virtual mini golf and your bay becomes an indoor putt-putt course, with creative holes on the big screen and a real ball and putter in your hands. It's simple enough for kids and first-timers and competitive enough to get the whole group talking trash.</p>
+      <h2 class="section-title center">Putt-Putt <em>on the Big Screen</em></h2>
+      <p>Our TrackMan golf simulators do a lot more than full rounds of golf. Pick virtual mini golf and your bay becomes an indoor putt-putt course, with creative holes on the big screen and a real ball and putter in your hands. Kids and first-timers can pick it up in a hole or two.</p>
       <p>Want something different? Switch to a long drive contest, a closest-to-the-pin challenge or a target game, then try a hole at a famous course. You rent the whole bay by the hour, so you can play as many games as you like, with food and drinks steps away.</p>
     </div>
   </section>

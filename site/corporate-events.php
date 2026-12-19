@@ -44,7 +44,7 @@ include __DIR__ . '/includes/head.php';
   <section class="section">
     <div class="container prose">
       <h2 class="section-title center">Team Building <em>People Look Forward To</em></h2>
-      <p>The best team building activities get everyone involved, and golf simulators do exactly that. Your sales lead who plays every weekend and your new hire who has never held a club can both compete in a long-drive contest or a closest-to-the-pin challenge. It's friendly competition, easy conversation and a lot of laughs, without anyone needing to be good at golf.</p>
+      <p>The best team building activities get everyone involved, and golf simulators do exactly that. Your sales lead who plays every weekend and your new hire who has never held a club can both compete in a long-drive contest or a closest-to-the-pin challenge. Nobody needs to be good at golf.</p>
       <p>Pars &amp; Pints is in Silo Square in Southaven, a short drive for teams across DeSoto County and the Memphis area. Reserve one bay for a small team or all three for the whole department, and add food and drinks from our kitchen and bar.</p>
     </div>
   </section>
@@ -55,7 +55,7 @@ include __DIR__ . '/includes/head.php';
       <h2 class="section-title center">Corporate Events <em>We Host</em></h2>
       <div class="card-grid card-grid-3">
         <div class="info-card"><h3>Team Building</h3><p>Mixed teams, simple games and a leaderboard. Great for new teams and quarterly outings.</p></div>
-        <div class="info-card"><h3>Client Entertainment</h3><p>Take clients to play a famous course over drinks. Better than another steak dinner.</p></div>
+        <div class="info-card"><h3>Client Entertainment</h3><p>Take clients to play a famous course over drinks.</p></div>
         <div class="info-card"><h3>Holiday Parties</h3><p>A holiday party with something to do. Book the bays and let the competition start.</p></div>
         <div class="info-card"><h3>Private Tournaments</h3><p>Company or charity tournaments with a custom leaderboard and prizes.</p></div>
         <div class="info-card"><h3>Happy Hours</h3><p>After-work drinks with a bay or two for anyone who wants to swing.</p></div>

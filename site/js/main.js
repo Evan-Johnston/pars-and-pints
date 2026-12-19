@@ -348,7 +348,7 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
     return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
   }
 
-  function buildSmsBody({ name, email, phone, subject }) {
+  function buildSmsBody({ name, email, phone, subject, details }) {
     return [
       `Hi! My name is ${name}.`,
       '',
@@ -358,18 +358,20 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
       'Preferred Contact Method: Text',
       `Email: ${email}`,
       `Phone: ${phone}`,
+      ...(details ? [`Details: ${details}`] : []),
       '',
       'Looking forward to hearing from you!'
     ].join('\n');
   }
 
-  function buildInternalMessage({ name, email, phone, preferredContact, subject }) {
+  function buildInternalMessage({ name, email, phone, preferredContact, subject, details }) {
     return [
       `Topic: ${subject}`,
       `Preferred Contact Method: ${preferredContact}`,
       `Email: ${email}`,
       `Phone: ${phone}`,
-      `Name: ${name}`
+      `Name: ${name}`,
+      ...(details ? [`Details: ${details}`] : [])
     ].join('\n');
   }
 
@@ -416,6 +418,7 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
     const phone  = form.phone.value.trim();
     const preferredContact = form.preferred_contact.value;
     const subject = form.subject.value;
+    const details = (form.details?.value || '').trim();
 
     if (result) result.hidden = true;
 
@@ -431,7 +434,7 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
     msg.textContent = '';
     msg.className = 'textus-msg';
 
-    const smsBody = buildSmsBody({ name, email, phone, subject });
+    const smsBody = buildSmsBody({ name, email, phone, subject, details });
     const smsHref = `sms:${businessPhone}?body=${encodeURIComponent(smsBody)}`;
     const isMobile = isSmsCapableDevice();
 
@@ -442,8 +445,11 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
         body: JSON.stringify({
           name,
           phone,
-          message: buildInternalMessage({ name, email, phone, preferredContact, subject }),
-          notify_email: preferredContact !== 'Text',
+          message: buildInternalMessage({ name, email, phone, preferredContact, subject, details }),
+          email,
+          subject,
+          details,
+          preferred_contact: preferredContact,
         }),
       });
       const data = await res.json();
@@ -465,7 +471,7 @@ if (heroBg && window.matchMedia('(pointer: fine)').matches && !prefersReducedMot
         throw new Error(data.error || 'Unknown error');
       }
     } catch (err) {
-      msg.textContent = 'Something went wrong — please try again.';
+      msg.textContent = `Something went wrong. Please try again or call ${displayPhone}.`;
       msg.className = 'textus-msg error';
       btn.disabled = false;
       btn.textContent = 'Submit';

@@ -2,17 +2,17 @@
 $page_key         = 'golf';
 $page_path        = '/golf-simulator-memphis';
 $page_title       = 'Golf Simulator Near Memphis, TN | TrackMan Indoor Golf | Pars & Pints';
-$page_description = 'Looking for a golf simulator near Memphis? Pars & Pints in Southaven, MS is just over the state line, with TrackMan bays from $25/hour, a full bar and 24/7 member access.';
+$page_description = 'Looking for a golf simulator near Memphis? Pars & Pints in Southaven, MS is just over the state line, with TrackMan bays from $25/hour, open 24/7 to everyone, and a full bar.';
 $page_crumb       = 'Golf Simulator Near Memphis';
 $page_faqs = [
     ['q' => 'How far is Pars & Pints from Memphis?',
      'a' => 'Southaven sits right on the Tennessee line, directly south of Memphis. Pars &amp; Pints is in Silo Square at 2842 May Boulevard, Suite 105, Southaven, MS 38672. <a href="/visit">Get directions</a>.'],
     ['q' => 'How much is a golf simulator near Memphis at Pars & Pints?',
-     'a' => 'Bays are $25 per hour off-peak and $35 per hour at peak (1 PM to 10:30 PM). That\'s per bay, not per player, so it\'s easy to split with friends.'],
+     'a' => 'Bays run from $25 to $55 per hour depending on the day and time. That\'s per bay, not per player. <a href="/indoor-golf#pricing">See rates for every day</a>.'],
     ['q' => 'Do you use TrackMan?',
      'a' => 'Yes. Every bay runs on TrackMan, with full ball and club data and hundreds of famous courses.'],
     ['q' => 'Is there a membership?',
-     'a' => 'Yes. Members get 24/7 access to the bays. <a href="/memberships">See membership options</a>.'],
+     'a' => 'Yes, but you don\'t need one to play. The bays are open 24/7 to everyone. <a href="/memberships">See membership options</a>.'],
 ];
 include __DIR__ . '/includes/head.php';
 ?>
@@ -33,20 +33,20 @@ include __DIR__ . '/includes/head.php';
   <section class="section">
     <div class="container prose">
       <h2 class="section-title center">Worth the <em>Short Drive</em></h2>
-      <p>If you live in Memphis, Whitehaven, Germantown, Collierville or Cordova, Pars &amp; Pints is one of the easiest golf simulator bars to get to. Southaven borders Memphis to the south, so you can be teeing off without a long trip.</p>
-      <p>Every one of our three private bays runs on TrackMan, the launch monitor tour players use, with hundreds of famous courses and full shot data. Pricing is simple: from $<?= $PRICE_FROM ?> an hour for the whole bay, not per player. Book online, walk in during public hours, or become a member for 24/7 access.</p>
-      <p>And because we're an Irish-inspired pub first, there's a full bar, a food menu and live sports on the TVs. It's a full night out, whether you're working on your swing or just looking for something fun to do with friends.</p>
+      <p>If you live in Memphis, Whitehaven, Germantown, Collierville or Cordova, you don't have to go far for a TrackMan bay. Southaven borders Memphis to the south.</p>
+      <p>Every one of our three private bays runs on TrackMan, the launch monitor tour players use, with hundreds of famous courses and full shot data. Pricing is simple: from $<?= $PRICE_FROM ?> an hour for the whole bay, not per player. Book online for any hour, day or night.</p>
+      <p>There's also an Irish-inspired pub attached, with a full bar, a food menu and live sports on the TVs.</p>
     </div>
   </section>
 
   <section class="section section-alt">
     <div class="container">
       <div class="section-label center">Why Memphis Golfers Drive Down</div>
-      <h2 class="section-title center">Indoor Golf <em>Done Right</em></h2>
+      <h2 class="section-title center">What You Get <em>in Southaven</em></h2>
       <div class="card-grid card-grid-3">
         <div class="info-card"><h3>TrackMan in Every Bay</h3><p>Tour-grade ball and club data and real courses from around the world.</p></div>
         <div class="info-card"><h3>From $<?= $PRICE_FROM ?>/Hour</h3><p>Per bay, not per player. <a href="/indoor-golf#pricing" class="info-link">See pricing</a>.</p></div>
-        <div class="info-card"><h3>24/7 for Members</h3><p>Play before work, after a late shift or any time in between. <a href="/memberships" class="info-link">Memberships</a>.</p></div>
+        <div class="info-card"><h3>Open 24/7</h3><p>Play before work, after a late shift or any time in between. No membership needed.</p></div>
         <div class="info-card"><h3>Full Bar &amp; Food</h3><p>Craft cocktails, cold beer and a full menu between shots.</p></div>
         <div class="info-card"><h3>Leagues &amp; Tournaments</h3><p>Compete all winter. <a href="/tournaments" class="info-link">See tournaments</a>.</p></div>
         <div class="info-card"><h3>Live Sports</h3><p>NFL, college football, PGA Tour and UFC on the TVs. <a href="/sports-bar" class="info-link">Sports bar</a>.</p></div>
@@ -57,7 +57,7 @@ include __DIR__ . '/includes/head.php';
   <section class="section">
     <div class="container container-narrow" style="text-align:center;">
       <h2 class="section-title center">Plan Your <em>Visit</em></h2>
-      <p class="section-sub center">2842 May Boulevard, Suite 105, Southaven, MS 38672<br />Sunday&ndash;Thursday 12 PM&ndash;10 PM &middot; Friday &amp; Saturday 12 PM&ndash;12 AM &middot; Members 24/7</p>
+      <p class="section-sub center">2842 May Boulevard, Suite 105, Southaven, MS 38672<br />Golf open 24/7 &middot; Bar open Sunday&ndash;Thursday 12 PM&ndash;10 PM, Friday &amp; Saturday 12 PM&ndash;12 AM</p>
       <div class="parallax-ctas" style="justify-content:center;">
         <a href="<?= $BOOK_URL ?>" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Book a Bay &raquo;</a>
         <a href="/visit" class="btn btn-ghost btn-lg">Get Directions</a>

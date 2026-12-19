@@ -3,7 +3,7 @@ $page_key         = 'visit';
 $page_path        = '/visit';
 $page_title       = 'Hours & Directions | Pars & Pints, Silo Square, Southaven, MS';
 $page_crumb       = 'Visit Us';
-$page_description = 'Pars & Pints is at 2842 May Blvd, Suite 105 in Silo Square, Southaven, MS. Open daily, with 24/7 golf for members. Get directions, hours and contact us.';
+$page_description = 'Pars & Pints is at 2842 May Blvd, Suite 105 in Silo Square, Southaven, MS. Golf is open 24/7 to everyone. Get directions, hours and contact us.';
 include __DIR__ . '/includes/head.php';
 ?>
 
@@ -22,12 +22,12 @@ include __DIR__ . '/includes/head.php';
           <div class="section-label">Hours &amp; Location</div>
           <h2 class="section-title">Come Play</h2>
           <div class="info-block">
-            <h3 class="h4">Members</h3>
-            <p class="hours-text hours-big">24/7 golf access</p>
-            <p class="hours-text"><a href="/memberships" class="info-link">See memberships &raquo;</a></p>
+            <h3 class="h4">Golf</h3>
+            <p class="hours-text hours-big">24/7, open to everyone</p>
+            <p class="hours-text"><a href="<?= $BOOK_URL ?>" target="_blank" rel="noopener" class="info-link">Book a bay &raquo;</a></p>
           </div>
           <div class="info-block">
-            <h3 class="h4">Open to Everyone</h3>
+            <h3 class="h4">Bar &amp; Walk-Ins</h3>
             <p class="hours-text">Mon&ndash;Thu &amp; Sun: 12pm &ndash; 10pm</p>
             <p class="hours-text">Fri &amp; Sat: 12pm &ndash; 12am</p>
           </div>
@@ -90,10 +90,11 @@ include __DIR__ . '/includes/head.php';
           <option value="Membership">Membership</option>
           <option value="General Question">General Question</option>
         </select>
+        <textarea name="details" rows="4" maxlength="2000" placeholder="Details, like your date, time and group size (optional)" aria-label="Details (optional)" class="textus-input"></textarea>
         <p class="textus-disclaimer">If you choose text, your messaging app may open after this form saves so you can send details directly to Pars &amp; Pints.</p>
         <button type="submit" class="textus-submit">Submit</button>
         <div class="textus-result" hidden>
-          <a class="textus-sms-link" href="#">📱 Text Us Now</a>
+          <a class="textus-sms-link" href="#">Text Us Now</a>
           <p class="textus-desktop-fallback">Text us directly at <strong>(662) 733-6363</strong></p>
           <button type="button" class="textus-copy-phone">Copy Phone Number</button>
         </div>

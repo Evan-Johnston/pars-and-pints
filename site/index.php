@@ -1,13 +1,13 @@
 <?php
 $page_key         = 'home';
 $page_path        = '/';
-$page_title       = 'Golf Simulator & Indoor Golf in Southaven, MS | Pars & Pints';
-$page_description = 'Southaven\'s TrackMan golf simulator bar at Silo Square. Bays from $25/hour, walk-ins welcome, 24/7 access for members, virtual mini golf, parties and a full bar.';
+$page_title       = 'Golf Simulator Southaven, MS | 24/7 Indoor Golf | Pars & Pints';
+$page_description = 'Southaven\'s TrackMan golf simulator bar at Silo Square. Bays from $25/hour, open 24/7 to everyone, with virtual mini golf, parties and a full bar.';
 $page_faqs = [
     ['q' => 'How much does a golf simulator bay cost at Pars & Pints?',
-     'a' => 'Bays start at $25 per hour off-peak and $35 per hour at peak times (1 PM to 10:30 PM). That price is for the whole bay, not per person, so it gets cheaper when you split it with friends. <a href="/indoor-golf#pricing">See pricing details</a>.'],
+     'a' => 'Bays run from $25 to $55 per hour depending on the day and time. Friday evening and Saturday cost the most. The price covers the whole bay, not each person. <a href="/indoor-golf#pricing">See rates for every day</a>.'],
     ['q' => 'Do I need a membership to play?',
-     'a' => 'No. Anyone can book a bay online or walk in during public hours. A <a href="/memberships">membership</a> adds 24/7 access and more time on TrackMan if you play often.'],
+     'a' => 'No. Anyone can book a bay online at any hour, day or night. If you play often, look at a <a href="/memberships">membership</a>.'],
     ['q' => 'Can non-golfers and kids play?',
      'a' => 'Yes. Pars &amp; Pints is family friendly and the simulators have easy game modes, including <a href="/mini-golf">virtual mini golf</a>, closest-to-the-pin and long-drive contests, so beginners and kids have fun too.'],
     ['q' => 'Where is Pars & Pints?',
@@ -31,7 +31,7 @@ include __DIR__ . '/includes/head.php';
         <span class="hero-sub-dot">&middot;</span>
         <span>3 TrackMan Simulators</span>
         <span class="hero-sub-dot">&middot;</span>
-        <span>24/7 Member Access</span>
+        <span>Golf 24/7</span>
         <span class="hero-sub-dot">&middot;</span>
         <span>Full Bar &amp; Food</span>
       </p>
@@ -58,7 +58,7 @@ include __DIR__ . '/includes/head.php';
           <div class="feature-tile-content">
             <div class="feature-tile-label">Play</div>
             <h2 class="feature-tile-title">Indoor Golf</h2>
-            <p>3 private TrackMan golf simulator bays from $<?= $PRICE_FROM ?>/hour, with 24/7 access for members. Play world-famous courses or dial in your swing in any weather.</p>
+            <p>3 private TrackMan golf simulator bays from $<?= $PRICE_FROM ?>/hour, open 24/7. Play world-famous courses or dial in your swing in any weather.</p>
             <span class="feature-tile-link">See the Bays &raquo;</span>
           </div>
         </a>
@@ -78,7 +78,7 @@ include __DIR__ . '/includes/head.php';
           <div class="feature-tile-content">
             <div class="feature-tile-label">Host</div>
             <h2 class="feature-tile-title">Parties &amp; Events</h2>
-            <p>Birthdays, corporate outings and team nights built around the bays. Bring the group, we'll handle the rest.</p>
+            <p>Birthdays, corporate outings and team nights built around the bays. Reserve one bay or all three.</p>
             <span class="feature-tile-link">Plan an Event &raquo;</span>
           </div>
         </a>
@@ -91,7 +91,7 @@ include __DIR__ . '/includes/head.php';
   <section id="about" class="section section-about">
     <div class="container container-narrow">
       <h2 class="section-title center">Golf Season <em>Never Ends Here.</em></h2>
-      <p class="about-lead">Pars &amp; Pints is Southaven's golf simulator bar and DeSoto County's home for indoor golf. Rain or shine, our TrackMan simulators give you tour-level ball data and hundreds of world-class courses. Practice your game, play a full 18 with friends, or join a league. When you're done, the bar and kitchen are right there. Members can play 24/7.</p>
+      <p class="about-lead">Pars &amp; Pints is Southaven's golf simulator bar and DeSoto County's home for indoor golf. Rain or shine, our TrackMan simulators give you tour-level ball data and hundreds of world-class courses. Practice your game, play a full 18 with friends, or join a league. When you're done, the bar and kitchen are right there. The bays are open to everyone, 24/7.</p>
       <p class="center-cta"><a href="/about" class="info-link">Our story &raquo;</a></p>
     </div>
   </section>
@@ -100,12 +100,12 @@ include __DIR__ . '/includes/head.php';
   <section id="why" class="section section-alt">
     <div class="container">
       <div class="section-label center">Why Pars &amp; Pints</div>
-      <h2 class="section-title center">The Best Golf Simulator <em>in Southaven</em></h2>
+      <h2 class="section-title center">TrackMan Golf, <em>With a Pub Attached</em></h2>
       <div class="card-grid card-grid-3">
-        <div class="info-card"><h3>From $<?= $PRICE_FROM ?> an Hour</h3><p>Pricing is per bay, not per player. Split a bay four ways and an hour of TrackMan golf works out to about $<?= round($PRICE_FROM/4) ?>&ndash;$<?= round($PRICE_PEAK/4) ?> each. <a href="/indoor-golf#pricing" class="info-link">See pricing</a>.</p></div>
-        <div class="info-card"><h3>No Membership Needed</h3><p>Book online or walk in during public hours. Members add 24/7 access when they want to play any time, day or night.</p></div>
-        <div class="info-card"><h3>TrackMan in Every Bay</h3><p>The launch monitor tour pros trust, with ball speed, spin, carry and club data on every swing, plus hundreds of real courses.</p></div>
-        <div class="info-card"><h3>A Real Bar &amp; Food</h3><p>Craft cocktails, cold beer and a full food menu, steps from your bay. Pars &amp; Pints is an Irish-inspired pub first.</p></div>
+        <div class="info-card"><h3>From $<?= $PRICE_FROM ?> an Hour</h3><p>Pricing is per bay, not per player. Split it four ways and an hour costs about $<?= round($PRICE_FROM/4) ?> to $<?= round($PRICE_MAX/4) ?> each, depending on the day. <a href="/indoor-golf#pricing" class="info-link">See pricing</a>.</p></div>
+        <div class="info-card"><h3>Open 24/7, No Membership Needed</h3><p>Book a bay online for any hour, day or night. Walk in whenever the bar is open and a bay is free.</p></div>
+        <div class="info-card"><h3>TrackMan in Every Bay</h3><p>Ball speed, spin, carry and club data on every swing, plus hundreds of real courses to play.</p></div>
+        <div class="info-card"><h3>A Real Bar &amp; Food</h3><p>Cocktails, beer and a food menu at an Irish-inspired pub, steps from your bay.</p></div>
         <div class="info-card"><h3>Fun for Non-Golfers</h3><p>Virtual mini golf, closest-to-the-pin and long-drive games make it easy for kids, dates and first-timers. <a href="/mini-golf" class="info-link">Golf games</a>.</p></div>
         <div class="info-card"><h3>Live Sports on Every Screen</h3><p>PGA Tour, NFL, college football, UFC and Premier League on our TVs. <a href="/sports-bar" class="info-link">Watch the game here</a>.</p></div>
       </div>
@@ -123,7 +123,7 @@ include __DIR__ . '/includes/head.php';
           <h2>Tee Off Rain or Shine</h2>
           <p>Three private TrackMan bays with tour-grade shot data. Warm up before league night, grind on the practice range, or book a full round with friends. Reserve online in seconds.</p>
           <ul class="parallax-features">
-            <li>24/7 access for members</li>
+            <li>Open 24/7 to everyone</li>
             <li>3 private TrackMan simulator bays</li>
             <li>Real-time shot tracking &amp; analytics</li>
             <li>Iconic course library &amp; practice range</li>
@@ -167,7 +167,7 @@ include __DIR__ . '/includes/head.php';
         <div class="parallax-text parallax-text-right">
           <div class="section-label gold-on-dark">Host With Us</div>
           <h2>Parties &amp; Events</h2>
-          <p>Birthday celebrations, corporate outings, team building, bachelor parties: Pars &amp; Pints is built for groups. Reserve the bays and we'll make it happen.</p>
+          <p>Birthday celebrations, corporate outings, team building, bachelor parties: Pars &amp; Pints is built for groups. Reserve one bay or all three.</p>
           <div class="parallax-ctas">
             <a href="/parties" class="btn btn-primary btn-lg">Plan an Event &raquo;</a>
             <a href="tel:6627336363" class="btn btn-ghost btn-lg">(662) 733-6363</a>
@@ -282,8 +282,8 @@ include __DIR__ . '/includes/head.php';
       <div class="section-label center">Hours &amp; Location</div>
       <h2 class="section-title center">Come Play</h2>
       <div class="hours-split">
-        <div class="info-block"><h3 class="h4">Members</h3><p class="hours-text hours-big">24/7 Golf Access</p><p class="hours-text"><a href="/memberships" class="info-link">See memberships &raquo;</a></p></div>
-        <div class="info-block"><h3 class="h4">Open to Everyone</h3><p class="hours-text">Mon&ndash;Thu &amp; Sun: 12pm &ndash; 10pm</p><p class="hours-text">Fri &amp; Sat: 12pm &ndash; 12am</p></div>
+        <div class="info-block"><h3 class="h4">Golf</h3><p class="hours-text hours-big">24/7, Open to Everyone</p><p class="hours-text"><a href="<?= $BOOK_URL ?>" target="_blank" rel="noopener" class="info-link">Book a bay &raquo;</a></p></div>
+        <div class="info-block"><h3 class="h4">Bar &amp; Walk-Ins</h3><p class="hours-text">Mon&ndash;Thu &amp; Sun: 12pm &ndash; 10pm</p><p class="hours-text">Fri &amp; Sat: 12pm &ndash; 12am</p></div>
         <div class="info-block"><h3 class="h4">Address</h3><address>2842 May Boulevard, Suite 105<br />Southaven, MS 38672</address></div>
       </div>
       <div class="parallax-ctas" style="justify-content:center;">

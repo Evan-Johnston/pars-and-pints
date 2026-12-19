@@ -21,11 +21,11 @@ Manage it at https://business.google.com
       *Party venue* and *Bar & grill*. Categories are the strongest map-ranking signal.
 - [ ] **Website:** `https://www.parsandpints.com/` (with the `www` and the `https`).
 - [ ] **Booking / appointment link:** `https://yourgolfbooking.com/venues/pars-and-pints/booking`
-- [ ] **Hours:** public hours (Sun–Thu 12–10 PM, Fri–Sat 12 PM–12 AM). Under *More hours*,
-      add the member golf hours as 24 hours if Google offers a fitting hours type.
+- [ ] **Hours:** the bar's hours (Sun–Thu 12–10 PM, Fri–Sat 12 PM–12 AM). The owners should decide
+      whether to list the business as open 24 hours instead, since golf is 24/7 for everyone.
 - [ ] **Description** (750 chars max). Lead with: "Southaven's TrackMan golf simulator bar
-      in Silo Square. Bays from $25/hour, walk-ins welcome, 24/7 access for members…"
-- [ ] **Products / Services with prices:** Golf simulator bay ($25/hr off-peak, $35/hr peak),
+      in Silo Square. Bays from $25/hour, open 24/7 to everyone…"
+- [ ] **Products / Services with prices:** Golf simulator bay ($25 to $55/hr by day and time),
       Memberships, Birthday parties, Corporate events, Virtual mini golf. Link each one
       to its page on the site.
 - [ ] **Photos:** at least 20 to start (bays, people playing, the bar, food, outside with
@@ -91,9 +91,9 @@ These directories rank for "golf simulator Southaven" themselves, and each one i
 
 - [ ] Post every tournament in the admin panel. The tournament pages are indexed.
 - [ ] When league details are ready, update /leagues (send them to Evan).
-- [ ] If bay prices change, update `$PRICE_FROM` / `$PRICE_PEAK` in `site/includes/head.php`.
-      The prices are also written out in the FAQ text on /indoor-golf, /birthday-parties,
-      /mini-golf and /golf-simulator-memphis.
+- [ ] If bay prices change, update `$BAY_RATES`, `$PRICE_FROM` and `$PRICE_MAX` in `site/includes/head.php`.
+      The prices are also written out in the FAQ text on the home page, /indoor-golf,
+      /birthday-parties, /mini-golf and /golf-simulator-memphis.
 
 ---
 

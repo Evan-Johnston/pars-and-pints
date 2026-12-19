@@ -26,7 +26,13 @@ $body = json_decode($raw, true);
 $phone   = trim((string)($body['phone']   ?? ''));
 $name    = trim((string)($body['name']    ?? ''));
 $message = trim((string)($body['message'] ?? ''));
-$notifyEmail = (bool)($body['notify_email'] ?? true);
+// One line each, so nothing typed into the form can add extra email headers
+$oneLine = fn($v) => trim(preg_replace('/[\r\n]+/', ' ', (string)$v));
+$email   = $oneLine($body['email']   ?? '');
+$topic   = $oneLine($body['subject'] ?? '');
+$contact = $oneLine($body['preferred_contact'] ?? '');
+$details = mb_substr(trim((string)($body['details'] ?? '')), 0, 2000);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $email = '';
 
 if (!$phone) {
     http_response_code(400);
@@ -83,36 +89,50 @@ if ($existing) {
     $customer_id = $create_data['customer']['id'] ?? null;
 }
 
+$savedToSquare = false;
+
 // ── Add note to customer record ───────────────────────────────
 if ($customer_id && $message) {
-    $note_payload = json_encode([
-        'customer_id' => $customer_id,
-        'note'        => '[Text Us form] ' . $message,
-    ]);
-    $ch = curl_init('https://connect.squareup.com/v2/customers/' . $customer_id . '/segments');
-    // Use customer notes endpoint instead
+    // Keep any note staff already wrote: add the new message on top
+    $oldNote = trim((string)($existing['note'] ?? ''));
+    $newNote = '[Web] ' . date('Y-m-d') . ': ' . $message . ($oldNote !== '' ? "\n\n" . $oldNote : '');
     $ch = curl_init('https://connect.squareup.com/v2/customers/' . $customer_id);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 15,
         CURLOPT_CUSTOMREQUEST  => 'PUT',
-        CURLOPT_POSTFIELDS     => json_encode(['note' => '[Web] ' . date('Y-m-d') . ': ' . $message]),
+        CURLOPT_POSTFIELDS     => json_encode(['note' => $newNote]),
         CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . SQ_TOKEN, 'Square-Version: 2024-04-17', 'Content-Type: application/json'],
     ]);
     curl_exec($ch);
+    $savedToSquare = curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
     curl_close($ch);
 }
 
 // ── Email notification to business ───────────────────────────
-if ($notifyEmail) {
-    $subject = 'New Text Us message from ' . ($name ?: $phone);
-    $body_text = "New message from the website:\n\n"
-        . "Name:    " . ($name ?: '(not provided)') . "\n"
-        . "Phone:   " . $phone . "\n"
-        . "Message: " . ($message ?: '(no message)') . "\n\n"
-        . "Sent: " . date('Y-m-d H:i:s T');
+// Sent for every inquiry, whichever contact method the customer picked.
+$subject = '=?UTF-8?B?' . base64_encode('Website inquiry' . ($topic ? " ($topic)" : '') . ' from ' . $oneLine($name ?: $phone)) . '?=';
+$body_text = "New inquiry from the website:\n\n"
+    . "Name:    " . ($name ?: '(not provided)') . "\n"
+    . "Phone:   " . $phone . "\n"
+    . "Email:   " . ($email ?: '(not provided)') . "\n"
+    . "Topic:   " . ($topic ?: '(not provided)') . "\n"
+    . "Prefers: " . ($contact ?: '(not provided)') . "\n"
+    . "Details: " . ($details ?: '(none)') . "\n\n"
+    . "Reply to this email to answer the customer directly.\n"
+    . "Sent: " . date('Y-m-d H:i:s T') . "\n";
 
-    mail(NOTIFY_EMAIL, $subject, $body_text, 'From: noreply@parsandpints.com');
+$headers = "From: Pars & Pints Website <noreply@parsandpints.com>\r\n"
+    . ($email ? "Reply-To: $email\r\n" : '')
+    . "Content-Type: text/plain; charset=UTF-8";
+$emailed = mail(NOTIFY_EMAIL, $subject, $body_text, $headers, '-fnoreply@parsandpints.com');
+
+if (!$emailed) error_log('contact.php: the server could not send the inquiry email');
+if (!$emailed && !$savedToSquare) {
+    // Nothing was kept, so don't tell the customer it went through
+    http_response_code(502);
+    echo json_encode(['error' => 'Could not send your message']);
+    exit;
 }
 
 echo json_encode(['success' => true]);
